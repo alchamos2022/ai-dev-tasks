@@ -1,0 +1,224 @@
+<!--
+  EXPLORATION TEMPLATE, lp-explore-design
+
+  Copy this file to landing/pages/<name>/design/explore/<nn>-<section>.html.
+  The first style block is the frame around the variants. Do not change it.
+  The second style block holds the brand and the variants:
+    1. the :root block of the CSS starter in landing/brand.md
+    2. the Base block of design.html, if the page has one
+    3. the CSS of each variant, scoped as .lp .va-, .lp .vb- and .lp .vc-
+  Put the Google Fonts link of the brand in the head. An @import after other CSS does not load.
+  Each .preview has the class lp, so the brand and the Base block apply inside it and not on the frame.
+  {{ CONTEXT }} is a data URI of the last 400px of design.html at 1440px wide, so each variant shows
+  under the section above it. In round hero, remove the three .preview-context images.
+
+  Title:     {{ TITLE }}       for example "Problem: three ways to draw it"
+  Section:   {{ SECTION }}     for example "4. Problem, layout cards"
+  Date:      {{ DATE }}
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ TITLE }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet" />
+  {{ BRAND_FONTS_LINK }}
+  <style>
+    :root {
+      --ch-brand: #3b3a52;
+      --ch-brand-soft: #ecebf2;
+      --ch-pick: #3a7771;
+      --ch-risk: #b8341f;
+      --ch-ink: #1a1a24;
+      --ch-ink-soft: #4a4a5a;
+      --ch-ink-mute: #7a7a8a;
+      --ch-line: #e6e4dc;
+      --ch-line-soft: #efeee7;
+      --ch-paper: #ffffff;
+      --ch-bg: #f7f6f1;
+      --ch-shadow: 0 4px 24px -8px rgba(20, 16, 70, 0.08), 0 2px 4px rgba(20, 16, 70, 0.03);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--ch-bg);
+      color: var(--ch-ink);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    .doc { max-width: 1440px; margin: 0 auto; padding: 64px 40px 140px; }
+
+    .doc-header { border-bottom: 1px solid var(--ch-line); padding-bottom: 36px; margin-bottom: 72px; }
+    .doc-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--ch-brand); background: var(--ch-brand-soft);
+      padding: 6px 12px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .doc-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 52px; line-height: 1.05; font-weight: 500; letter-spacing: -0.02em;
+      margin: 0 0 14px; color: var(--ch-ink);
+    }
+    .doc-subtitle { font-size: 18px; color: var(--ch-ink-soft); max-width: 760px; margin: 0 0 28px; line-height: 1.45; }
+    .doc-meta { display: flex; flex-wrap: wrap; gap: 24px; font-size: 13px; color: var(--ch-ink-mute); }
+    .doc-meta b { color: var(--ch-ink-soft); font-weight: 600; margin-right: 6px; }
+
+    .variant { margin-bottom: 96px; }
+    .variant-head { display: grid; grid-template-columns: 56px 1fr; gap: 18px; align-items: start; margin-bottom: 24px; }
+    .variant-letter {
+      width: 48px; height: 48px; border-radius: 999px;
+      background: var(--ch-ink); color: #fff;
+      font-family: 'Fraunces', Georgia, serif; font-size: 22px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .variant-name { margin: 4px 0 6px; font-size: 26px; font-weight: 700; letter-spacing: -0.015em; color: var(--ch-ink); }
+    .variant-tradeoff { font-size: 15px; color: var(--ch-ink-soft); margin: 0; max-width: 820px; }
+    .variant-tradeoff b { color: var(--ch-brand); font-weight: 600; }
+
+    .preview-frame {
+      background: var(--ch-paper); border: 1px solid var(--ch-line); border-radius: 16px;
+      box-shadow: var(--ch-shadow); overflow: hidden; position: relative;
+    }
+    .preview-context { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--ch-line); }
+    .preview-frame-bar {
+      background: #faf9f5; border-bottom: 1px solid var(--ch-line-soft);
+      padding: 13px 16px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--ch-ink-mute); font-weight: 600;
+    }
+
+    .variant-analysis { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+    .analysis-block { padding: 16px 18px; border: 1px solid var(--ch-line); border-radius: 10px; background: var(--ch-paper); }
+    .analysis-block h4 {
+      margin: 0 0 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--ch-brand);
+    }
+    .analysis-block.is-risk h4 { color: var(--ch-risk); }
+    .analysis-block.is-pick h4 { color: var(--ch-pick); }
+    .analysis-block p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ch-ink-soft); }
+
+    .decision { margin-top: 110px; padding: 40px 44px; background: var(--ch-ink); color: #fff; border-radius: 20px; }
+    .decision h3 { font-family: 'Fraunces', Georgia, serif; font-size: 28px; font-weight: 500; margin: 0 0 8px; }
+    .decision-rec { color: rgba(255, 255, 255, 0.85); font-size: 16px; margin: 0 0 28px; max-width: 820px; }
+    .decision-rec b { color: #fff; }
+    .decision-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .decision-cell b {
+      display: block; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.6); margin-bottom: 6px; font-weight: 600;
+    }
+    .decision-cell span { font-size: 15px; color: rgba(255, 255, 255, 0.85); line-height: 1.45; }
+
+    @media (max-width: 900px) {
+      .doc { padding: 36px 16px 80px; }
+      .doc-title { font-size: 34px; }
+      .variant-head { grid-template-columns: 44px 1fr; gap: 12px; }
+      .variant-analysis { grid-template-columns: 1fr; }
+    }
+  </style>
+  <style>
+    {{ BRAND_ROOT }}
+
+    {{ BASE_BLOCK }}
+
+    {{ VARIANT_CSS }}
+  </style>
+</head>
+<body>
+  <main class="doc">
+
+    <header class="doc-header">
+      <div class="doc-eyebrow">Step 10 · Hi-fi design</div>
+      <h1 class="doc-title">{{ TITLE }}</h1>
+      <p class="doc-subtitle">{{ SUBTITLE }}</p>
+      <div class="doc-meta">
+        <div><b>Section</b>{{ SECTION }}</div>
+        <div><b>Brand</b>landing/brand.md</div>
+        <div><b>Date</b>{{ DATE }}</div>
+      </div>
+    </header>
+
+    <section class="variant">
+      <div class="variant-head">
+        <div class="variant-letter">A</div>
+        <div>
+          <h2 class="variant-name">{{ A_NAME }}</h2>
+          <p class="variant-tradeoff"><b>Best for</b> {{ A_BEST_FOR }} <b>· Weak at</b> {{ A_WEAK_AT }}</p>
+        </div>
+      </div>
+      <div class="preview-frame">
+        <div class="preview-frame-bar">Variant A · desktop, under the section above</div>
+        <img class="preview-context" src="{{ CONTEXT }}" alt="The end of the section above" />
+        <div class="preview lp">
+          {{ A_MARKUP }}
+        </div>
+      </div>
+      <div class="variant-analysis">
+        <div class="analysis-block"><h4>What works</h4><p>{{ A_WORKS }}</p></div>
+        <div class="analysis-block is-risk"><h4>What risks</h4><p>{{ A_RISKS }}</p></div>
+        <div class="analysis-block is-pick"><h4>Pick this if</h4><p>{{ A_PICK_IF }}</p></div>
+      </div>
+    </section>
+
+    <section class="variant">
+      <div class="variant-head">
+        <div class="variant-letter">B</div>
+        <div>
+          <h2 class="variant-name">{{ B_NAME }}</h2>
+          <p class="variant-tradeoff"><b>Best for</b> {{ B_BEST_FOR }} <b>· Weak at</b> {{ B_WEAK_AT }}</p>
+        </div>
+      </div>
+      <div class="preview-frame">
+        <div class="preview-frame-bar">Variant B · desktop, under the section above</div>
+        <img class="preview-context" src="{{ CONTEXT }}" alt="The end of the section above" />
+        <div class="preview lp">
+          {{ B_MARKUP }}
+        </div>
+      </div>
+      <div class="variant-analysis">
+        <div class="analysis-block"><h4>What works</h4><p>{{ B_WORKS }}</p></div>
+        <div class="analysis-block is-risk"><h4>What risks</h4><p>{{ B_RISKS }}</p></div>
+        <div class="analysis-block is-pick"><h4>Pick this if</h4><p>{{ B_PICK_IF }}</p></div>
+      </div>
+    </section>
+
+    <section class="variant">
+      <div class="variant-head">
+        <div class="variant-letter">C</div>
+        <div>
+          <h2 class="variant-name">{{ C_NAME }}</h2>
+          <p class="variant-tradeoff"><b>Best for</b> {{ C_BEST_FOR }} <b>· Weak at</b> {{ C_WEAK_AT }}</p>
+        </div>
+      </div>
+      <div class="preview-frame">
+        <div class="preview-frame-bar">Variant C · desktop, under the section above</div>
+        <img class="preview-context" src="{{ CONTEXT }}" alt="The end of the section above" />
+        <div class="preview lp">
+          {{ C_MARKUP }}
+        </div>
+      </div>
+      <div class="variant-analysis">
+        <div class="analysis-block"><h4>What works</h4><p>{{ C_WORKS }}</p></div>
+        <div class="analysis-block is-risk"><h4>What risks</h4><p>{{ C_RISKS }}</p></div>
+        <div class="analysis-block is-pick"><h4>Pick this if</h4><p>{{ C_PICK_IF }}</p></div>
+      </div>
+    </section>
+
+    <section class="decision">
+      <h3>Which one?</h3>
+      <p class="decision-rec"><b>The designer recommends {{ REC_LETTER }}:</b> {{ REC_REASON }}</p>
+      <div class="decision-grid">
+        <div class="decision-cell"><b>Pick this if</b><span>{{ A_PICK_IF }} → A</span></div>
+        <div class="decision-cell"><b>Pick this if</b><span>{{ B_PICK_IF }} → B</span></div>
+        <div class="decision-cell"><b>Pick this if</b><span>{{ C_PICK_IF }} → C</span></div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
